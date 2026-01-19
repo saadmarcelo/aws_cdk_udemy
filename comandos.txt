@@ -1,0 +1,16 @@
+configurei o leap com usuario saad.ti.dev
+no terminal testar se esta conectado 
+aws sts get-caller-identity --profile saad.ti.dev ( tem q passar o profile pq existem varias contas criadas )
+
+
+
+
+CDK commands:
+cdk init app --language typescript --profile saad.ti.dev
+cdk bootstrap --profile saad.ti.dev
+cdk synth --profile saad.ti.dev
+cdk deploy --profile saad.ti.dev
+cdk list
+cdk diff --profile saad.ti.dev
+cdk docktor
+cdk destroy CdkStarterStack --profile saad.ti.dev
