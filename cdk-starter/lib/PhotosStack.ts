@@ -6,8 +6,13 @@ export class PhotosStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    new Bucket(this, 'PhotosBucket', {
+    const photosBucket = new Bucket(this, 'PhotosBucket', {
       bucketName: 'photosbucketsaad',
+    });
+
+    new cdk.CfnOutput(this, 'photos-bucket', {
+      value: photosBucket.bucketArn,
+      exportName: 'photos-bucket',
     });
   }
 }
